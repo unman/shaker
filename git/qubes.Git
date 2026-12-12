@@ -7,6 +7,9 @@ echo "Params: $service $rel $repo" >&2
 # Adjust regexps if needed
 echo "$repo" | grep -q '^[A-Za-z0-9-]\+$' || exit 1
 echo "$rel" | grep -q '^[0-9.]\+$' || exit 1
+# The repository must be the one named in the qrexec call, which is what
+# the policy (and the confirmation prompt) allowed.
+[ "$repo" = "$QREXEC_SERVICE_ARGUMENT" ] || exit 1
 path="/home/user/repos/$repo"
 case $service in
     git-receive-pack|git-upload-pack)
